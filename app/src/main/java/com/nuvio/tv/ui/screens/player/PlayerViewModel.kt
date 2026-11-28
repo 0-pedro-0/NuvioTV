@@ -308,6 +308,27 @@ class PlayerViewModel @Inject constructor(
 
     fun playerStreamFilename(): String? = controller.currentFilename
 
+    fun tuneLiveChannelInPlace(
+        channelId: String,
+        channelType: String,
+        channelTitle: String,
+        stream: com.nuvio.tv.domain.model.Stream
+    ) {
+        controller.contentId = channelId
+        controller.contentType = channelType
+        controller.title = channelTitle
+        controller.contentName = channelTitle
+        controller.currentVideoId = channelId
+        controller._uiState.value = controller._uiState.value.copy(
+            title = channelTitle,
+            contentName = channelTitle,
+            contentType = channelType,
+            currentVideoId = channelId,
+            isLive = true
+        )
+        controller.switchToSourceStream(stream)
+    }
+
     fun bindExoSubtitleView(subtitleView: androidx.media3.ui.SubtitleView?) {
         controller.bindExoSubtitleView(subtitleView)
     }

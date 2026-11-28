@@ -259,6 +259,7 @@ fun PlayerScreen(
     var reportCodeVisible by remember { mutableStateOf(false) }
     var exitDispatched by remember { mutableStateOf(false) }
     var externalHandoffInProgress by remember { mutableStateOf(false) }
+    var showZappingDrawer by remember { mutableStateOf(false) }
     val autoPlayEnabledForBack = playerBackTreatsSkipAsAutoPlay(
         streamAutoPlayMode = uiState.streamAutoPlayMode,
         preferBingeGroupForNextEpisode = uiState.streamAutoPlayPreferBingeGroupForNextEpisode
@@ -356,6 +357,11 @@ fun PlayerScreen(
 
     val handleBackPress = handleBackPress@{
         if (externalHandoffInProgress) return@handleBackPress
+        if (showZappingDrawer) {
+            showZappingDrawer = false
+            runCatching { containerFocusRequester.requestFocus() }
+            return@handleBackPress
+        }
         if (postPlayRecommendationState.canReturnToPlayer && !uiState.playbackEnded) {
             returnToPlayerFromPostPlay()
             viewModel.hideControls()
@@ -854,7 +860,8 @@ fun PlayerScreen(
                 }
 
                 // When a side panel or dialog is open, let it handle all keys
-                val panelOrDialogOpen = uiState.showEpisodesPanel || uiState.showSourcesPanel || uiState.showPartyPanel ||
+                val panelOrDialogOpen = showZappingDrawer ||
+                        uiState.showEpisodesPanel || uiState.showSourcesPanel || uiState.showPartyPanel ||
                         uiState.showChaptersPanel ||
                         uiState.showAudioOverlay || uiState.showSubtitleOverlay ||
                         uiState.showSubtitleStylePanel || (uiState.showSpeedDialog || uiState.showDiscTitlesDialog) ||
@@ -911,25 +918,35 @@ fun PlayerScreen(
                         }
                         KeyEvent.KEYCODE_DPAD_LEFT,
                         KeyEvent.KEYCODE_DPAD_RIGHT -> {
-                            val overlayButtonsCoexist = skipButtonActuallyVisible &&
-                                uiState.postPlayMode is PostPlayMode.AutoPlay
-                            if (!uiState.showControls && !overlayButtonsCoexist) {
-                                val isLeft =
-                                    keyEvent.nativeKeyEvent.keyCode == KeyEvent.KEYCODE_DPAD_LEFT
-                                val deltaMs = PlayerScrubRates.deltaMsForKeyRepeat(
-                                    repeatCount = keyEvent.nativeKeyEvent.repeatCount,
-                                    forward = !isLeft
-                                )
-                                viewModel.onEvent(PlayerEvent.OnPreviewSeekBy(deltaMs))
+                            val isLeft = keyEvent.nativeKeyEvent.keyCode == KeyEvent.KEYCODE_DPAD_LEFT
+                            val isLiveChannel = uiState.isLive || LivePlaybackUiPolicy.isLiveContentType(uiState.contentType)
+                            if (!uiState.showControls && isLiveChannel) {
+                                if (isLeft) {
+                                    showZappingDrawer = true
+                                } else {
+                                    viewModel.onEvent(PlayerEvent.OnShowSourcesPanel)
+                                }
                                 true
                             } else {
-                                // Let focus system handle navigation when controls are visible
-                                // or both skip and next-episode buttons are on screen
-                                false
+                                val overlayButtonsCoexist = skipButtonActuallyVisible &&
+                                    uiState.postPlayMode is PostPlayMode.AutoPlay
+                                if (!uiState.showControls && !overlayButtonsCoexist) {
+                                    val deltaMs = PlayerScrubRates.deltaMsForKeyRepeat(
+                                        repeatCount = keyEvent.nativeKeyEvent.repeatCount,
+                                        forward = !isLeft
+                                    )
+                                    viewModel.onEvent(PlayerEvent.OnPreviewSeekBy(deltaMs))
+                                    true
+                                } else {
+                                    false
+                                }
                             }
                         }
                         KeyEvent.KEYCODE_DPAD_UP -> {
-                                if (!uiState.showControls) {
+                                val isLiveChannel = uiState.isLive || LivePlaybackUiPolicy.isLiveContentType(uiState.contentType)
+                                if (!uiState.showControls && isLiveChannel) {
+                                    showZappingDrawer = true
+                                } else if (!uiState.showControls) {
                                     viewModel.onEvent(PlayerEvent.OnToggleControls)
                                 } else {
                                     try {
@@ -954,7 +971,11 @@ fun PlayerScreen(
                                 true
                             }
                         KeyEvent.KEYCODE_DPAD_DOWN -> {
-                            if (!uiState.showControls) {
+                            val isLiveChannel = uiState.isLive || LivePlaybackUiPolicy.isLiveContentType(uiState.contentType)
+                            if (!uiState.showControls && isLiveChannel) {
+                                showZappingDrawer = true
+                                true
+                            } else if (!uiState.showControls) {
                                 viewModel.onEvent(PlayerEvent.OnToggleControls)
                                 true
                             } else {
@@ -2219,6 +2240,39 @@ fun PlayerScreen(
                 brightness = uiState.playerControlsBrightness
             )
         }
+
+        // Translucent Lateral Zapping Drawer for Live TV (D-Pad Up/Down/Left)
+        com.nuvio.tv.ui.screens.livetv.LiveZappingDrawer(
+            visible = showZappingDrawer && uiState.error == null,
+            currentChannelTitle = uiState.title,
+            onTuneChannelStream = { channel, resolvedStream ->
+                showZappingDrawer = false
+                viewModel.tuneLiveChannelInPlace(
+                    channelId = channel.primarySource.itemId,
+                    channelType = channel.primarySource.apiType,
+                    channelTitle = channel.name,
+                    stream = resolvedStream.stream
+                )
+                runCatching { containerFocusRequester.requestFocus() }
+            },
+            onTuneChannelFallback = { channel ->
+                showZappingDrawer = false
+                viewModel.controller.contentId = channel.primarySource.itemId
+                viewModel.controller.contentType = channel.primarySource.apiType
+                viewModel.controller.title = channel.name
+                viewModel.controller.contentName = channel.name
+                viewModel.controller.currentVideoId = channel.primarySource.itemId
+                viewModel.onEvent(PlayerEvent.OnShowSourcesPanel)
+            },
+            onDismiss = {
+                showZappingDrawer = false
+                runCatching { containerFocusRequester.requestFocus() }
+            },
+            modifier = Modifier
+                .fillMaxSize()
+                .zIndex(2.65f)
+                .then(playerControlsDim)
+        )
     }
 }
 

@@ -1,5 +1,5 @@
 <resources>
-    <string name="app_name">Nuvio</string>
+    <string name="app_name">Nuvio Live TV</string>
     <string name="tv_channel_continue_watching">Continue Watching</string>
     <string name="type_movie">Movie</string>
     <string name="type_movies">Movies</string>
@@ -3581,4 +3581,42 @@
         <item quantity="one">%d clip</item>
         <item quantity="other">%d clips</item>
     </plurals>
+
+    <!-- Nuvio Live TV Hub & EPG & Zapping -->
+    <string name="livetv_logo_badge">LIVE TV</string>
+    <string name="livetv_hub_title">Nuvio Live TV</string>
+    <string name="livetv_hub_subtitle">Unified live channels from your installed addons</string>
+    <string name="livetv_tab_all">All Channels</string>
+    <string name="livetv_tab_favorites">★ Favorites</string>
+    <string name="livetv_mode_split">Split-Screen</string>
+    <string name="livetv_mode_epg">EPG Guide</string>
+    <string name="livetv_search_placeholder">Search live channels…</string>
+    <string name="livetv_voice_search">Voice Search</string>
+    <string name="livetv_voice_listening">Listening…</string>
+    <string name="livetv_adult_filter_on">18+ Filter: Blocked</string>
+    <string name="livetv_adult_filter_off">18+ Filter: Allowed</string>
+    <string name="livetv_on_air_badge">ON AIR</string>
+    <string name="livetv_up_next">Up Next:</string>
+    <string name="livetv_btn_fullscreen">Fullscreen</string>
+    <string name="livetv_btn_streams">Servers &amp; Quality (%1$d)</string>
+    <string name="livetv_btn_streams_loading">Loading Streams…</string>
+    <string name="livetv_btn_favorite_add">Favorite</string>
+    <string name="livetv_btn_favorite_remove">Favorited ★</string>
+    <string name="livetv_btn_addons">Addons</string>
+    <string name="livetv_btn_refresh">Refresh</string>
+    <string name="livetv_no_channels_title">No live TV channels available</string>
+    <string name="livetv_no_channels_subtitle">Install a Stremio Live TV addon (type channel or tv) or adjust your search/filters.</string>
+    <string name="livetv_no_favorites_subtitle">Mark any channel with ★ Favorite to access it quickly in this tab.</string>
+    <string name="livetv_preview_loading">Tuning live preview…</string>
+    <string name="livetv_preview_no_stream">No playable stream resolved for this channel</string>
+    <string name="livetv_stream_picker_title">Select Server &amp; Resolution</string>
+    <string name="livetv_stream_picker_subtitle">Switch dynamically between available servers and video qualities</string>
+    <string name="livetv_epg_column_channel">Channel</string>
+    <string name="livetv_epg_now_marker">NOW</string>
+    <string name="livetv_zapping_title">Live Zapping</string>
+    <string name="livetv_zapping_hint">D-Pad Up/Down: Browse Channels • Left/Right: Category • OK: Tune Channel</string>
+    <string name="livetv_channel_count">%1$d channels</string>
+    <string name="livetv_program_live_broadcast">Live Broadcast · %1$s</string>
+    <string name="livetv_program_upcoming">Upcoming Programming · %1$s</string>
+    <string name="livetv_program_default_synopsis">Live television broadcast with continuous real-time programming.</string>
 </resources>

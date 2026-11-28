@@ -1,5 +1,5 @@
 <resources>
-    <string name="app_name">Nuvio</string>
+    <string name="app_name">Nuvio TV ao vivo</string>
     <string name="tv_channel_continue_watching">Continuar Assistindo</string>
     <string name="type_movie">Filme</string>
     <string name="type_movies">Filmes</string>
@@ -3429,4 +3429,42 @@
     </plurals>
     <string name="stream_resume_from_time">Continuar a partir de %1$s</string>
     <string name="stream_resume_from_percent">Continuar a partir de %1$d%%</string>
+
+    <!-- Nuvio TV ao vivo Hub & EPG & Zapping -->
+    <string name="livetv_logo_badge">TV AO VIVO</string>
+    <string name="livetv_hub_title">Nuvio TV ao vivo</string>
+    <string name="livetv_hub_subtitle">Canais ao vivo consolidados dos seus addons favoritos</string>
+    <string name="livetv_tab_all">Todos os Canais</string>
+    <string name="livetv_tab_favorites">★ Favoritos</string>
+    <string name="livetv_mode_split">Split-Screen</string>
+    <string name="livetv_mode_epg">Guia EPG</string>
+    <string name="livetv_search_placeholder">Buscar canais ao vivo…</string>
+    <string name="livetv_voice_search">Busca por Voz</string>
+    <string name="livetv_voice_listening">Ouvindo…</string>
+    <string name="livetv_adult_filter_on">Filtro +18: Bloqueado</string>
+    <string name="livetv_adult_filter_off">Filtro +18: Liberado</string>
+    <string name="livetv_on_air_badge">NO AR</string>
+    <string name="livetv_up_next">A Seguir:</string>
+    <string name="livetv_btn_fullscreen">Tela Cheia</string>
+    <string name="livetv_btn_streams">Servidores e Qualidade (%1$d)</string>
+    <string name="livetv_btn_streams_loading">Buscando Fontes…</string>
+    <string name="livetv_btn_favorite_add">Favoritar</string>
+    <string name="livetv_btn_favorite_remove">Favorito ★</string>
+    <string name="livetv_btn_addons">Addons</string>
+    <string name="livetv_btn_refresh">Atualizar</string>
+    <string name="livetv_no_channels_title">Nenhum canal de TV ao vivo disponível</string>
+    <string name="livetv_no_channels_subtitle">Instale um addon Stremio de TV ao vivo (tipo channel ou tv) ou ajuste sua busca/filtros.</string>
+    <string name="livetv_no_favorites_subtitle">Marque qualquer canal com ★ Favoritar para acessá-lo rapidamente nesta aba.</string>
+    <string name="livetv_preview_loading">Sintonizando prévia ao vivo…</string>
+    <string name="livetv_preview_no_stream">Nenhuma transmissão reproduzível encontrada para este canal</string>
+    <string name="livetv_stream_picker_title">Selecionar Servidor e Resolução</string>
+    <string name="livetv_stream_picker_subtitle">Alterne dinamicamente entre os servidores e qualidades de vídeo disponíveis</string>
+    <string name="livetv_epg_column_channel">Canal</string>
+    <string name="livetv_epg_now_marker">AGORA</string>
+    <string name="livetv_zapping_title">Zapping de Canais</string>
+    <string name="livetv_zapping_hint">D-Pad Cima/Baixo: Navegar Canais • Esq/Dir: Categoria • OK: Sintonizar Canal</string>
+    <string name="livetv_channel_count">%1$d canais</string>
+    <string name="livetv_program_live_broadcast">Transmissão ao Vivo · %1$s</string>
+    <string name="livetv_program_upcoming">Programação a Seguir · %1$s</string>
+    <string name="livetv_program_default_synopsis">Transmissão televisiva ao vivo com programação contínua em tempo real.</string>
 </resources>

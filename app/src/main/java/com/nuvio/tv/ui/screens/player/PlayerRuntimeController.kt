@@ -181,13 +181,13 @@ class PlayerRuntimeController(
 
     internal val navigationArgs = PlayerNavigationArgs.from(savedStateHandle)
     internal val initialStreamUrl: String = navigationArgs.streamUrl
-    internal val title: String = navigationArgs.title
+    internal var title: String = navigationArgs.title
     internal val streamName: String? = navigationArgs.streamName
     internal val year: String? = navigationArgs.year
     internal val headersJson: String? = navigationArgs.headersJson
-    internal val contentId: String? = navigationArgs.contentId
-    internal val contentType: String? = navigationArgs.contentType
-    internal val contentName: String? = navigationArgs.contentName
+    internal var contentId: String? = navigationArgs.contentId
+    internal var contentType: String? = navigationArgs.contentType
+    internal var contentName: String? = navigationArgs.contentName
     internal val poster: String? = navigationArgs.poster
     internal val backdrop: String? = navigationArgs.backdrop
     internal val logo: String? = navigationArgs.logo

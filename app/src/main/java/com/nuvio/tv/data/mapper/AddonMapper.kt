@@ -14,6 +14,16 @@ import com.nuvio.tv.domain.model.StremioAddonsConfig
 
 fun AddonManifestDto.toDomain(baseUrl: String): Addon {
     val manifestTypes = types.map { it.trim() }.filter { it.isNotEmpty() }
+    val liveContentTypes = setOf(ContentType.CHANNEL, ContentType.TV)
+    val mappedCatalogs = catalogs
+        .map { it.toDomain() }
+        .filter { catalog ->
+            catalog.type in liveContentTypes ||
+                catalog.rawType.equals("channel", ignoreCase = true) ||
+                catalog.rawType.equals("tv", ignoreCase = true) ||
+                catalog.rawType.contains("live", ignoreCase = true) ||
+                catalog.rawType.contains("iptv", ignoreCase = true)
+        }
     return Addon(
         id = id,
         name = name,
@@ -22,7 +32,7 @@ fun AddonManifestDto.toDomain(baseUrl: String): Addon {
         logo = logo,
         background = background,
         baseUrl = baseUrl,
-        catalogs = catalogs.map { it.toDomain() },
+        catalogs = mappedCatalogs,
         types = manifestTypes.map { ContentType.fromString(it) },
         rawTypes = manifestTypes,
         resources = parseResources(resources, manifestTypes),

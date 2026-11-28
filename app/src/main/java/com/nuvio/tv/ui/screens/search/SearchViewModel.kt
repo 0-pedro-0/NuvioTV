@@ -137,7 +137,7 @@ class SearchViewModel @Inject constructor(
                             discoverLoading = false,
                             discoverLoadingMore = false,
                             discoverCatalogs = emptyList(),
-                            selectedDiscoverType = "movie",
+                            selectedDiscoverType = "channel",
                             selectedDiscoverCatalogKey = null,
                             selectedDiscoverGenre = null,
                             discoverResults = emptyList(),
