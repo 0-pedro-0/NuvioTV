@@ -326,7 +326,7 @@ private fun ZappingChannelCard(
         ),
         border = CardDefaults.border(
             border = if (isPlayingNow) {
-                Border(BorderStroke(1.5.dp, Color(0xFFE53935)), RoundedCornerShape(12.dp))
+                Border(border = BorderStroke(1.5.dp, Color(0xFFE53935)), shape = RoundedCornerShape(12.dp))
             } else {
                 Border.None
             },

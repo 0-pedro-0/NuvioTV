@@ -121,7 +121,7 @@ fun LiveTvHomeScreen(
 
     LaunchedEffect(uiState.isLoading) {
         if (!uiState.isLoading) {
-            startupLoadingState.complete = true
+            startupLoadingState?.complete = true
         }
     }
 
@@ -865,7 +865,7 @@ private fun LiveChannelListCard(
         ),
         border = CardDefaults.border(
             border = if (isSelected) {
-                Border(BorderStroke(1.5.dp, Color(0xFFE53935)), RoundedCornerShape(12.dp))
+                Border(border = BorderStroke(1.5.dp, Color(0xFFE53935)), shape = RoundedCornerShape(12.dp))
             } else {
                 Border.None
             },
@@ -1136,7 +1136,7 @@ private fun LiveTvEpgGridGuideLayout(
                                 ),
                                 border = CardDefaults.border(
                                     border = if (slot.isOnAir) {
-                                        Border(BorderStroke(1.5.dp, Color(0xFFE53935)), RoundedCornerShape(10.dp))
+                                        Border(border = BorderStroke(1.5.dp, Color(0xFFE53935)), shape = RoundedCornerShape(10.dp))
                                     } else {
                                         Border.None
                                     },
